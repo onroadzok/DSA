@@ -21,7 +21,7 @@ export interface Design {
   userId: number;
   productId: number;
   color: string;
-  imageUrl: string;
+  imageUrl: string | null;
   transforms: Transforms;
   status: DesignStatus;
   createdAt: Date;
@@ -32,7 +32,7 @@ export interface CreateDesignDTO {
   userId: number;
   productId: number;
   color: string;
-  imageUrl: string;
+  imageUrl?: string;
   transforms: Transforms;
 }
 

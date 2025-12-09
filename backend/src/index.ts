@@ -18,9 +18,14 @@ app.listen(PORT, () => {
 ║   - POST   /api/auth/login                               ║
 ║   - GET    /api/products                                 ║
 ║   - POST   /api/designs                                  ║
+║   - GET    /api/designs/user/me                          ║
+║   - POST   /api/orders                                   ║
+║   - GET    /api/orders/user/me                           ║
+║   - PATCH  /api/orders/:id/status                        ║
 ║   - POST   /api/upload                                   ║
 ║   - POST   /api/reviews/:id/approve                      ║
 ║   - GET    /health                                       ║
+║   - GET    /api-docs (Swagger)                           ║
 ║                                                           ║
 ╚═══════════════════════════════════════════════════════════╝
   `);

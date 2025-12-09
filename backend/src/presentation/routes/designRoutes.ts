@@ -147,40 +147,6 @@ router.post('/', authMiddleware, designController.create);
 
 /**
  * @swagger
- * /designs/{id}:
- *   get:
- *     summary: Obtiene un diseño por ID
- *     tags:
- *       - Designs
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: integer
- *         description: ID del diseño a obtener.
- *     responses:
- *       '200':
- *         description: Diseño recuperado exitosamente.
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/DesignDetail'
- *       '401':
- *         description: No autorizado.
- *       '403':
- *         description: Prohibido (no tiene permisos).
- *       '404':
- *         description: Diseño no encontrado.
- *       '500':
- *         description: Error interno del servidor.
- */
-router.get('/:id', authMiddleware, designController.getById);
-
-/**
- * @swagger
  * /designs/user/me:
  *   get:
  *     summary: Obtiene todos los diseños del usuario autenticado
@@ -246,5 +212,39 @@ router.get(
   requireRole(Role.DESIGNER, Role.ADMIN),
   designController.getPendingDesigns
 );
+
+/**
+ * @swagger
+ * /designs/{id}:
+ *   get:
+ *     summary: Obtiene un diseño por ID
+ *     tags:
+ *       - Designs
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID del diseño a obtener.
+ *     responses:
+ *       '200':
+ *         description: Diseño recuperado exitosamente.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/DesignDetail'
+ *       '401':
+ *         description: No autorizado.
+ *       '403':
+ *         description: Prohibido (no tiene permisos).
+ *       '404':
+ *         description: Diseño no encontrado.
+ *       '500':
+ *         description: Error interno del servidor.
+ */
+router.get('/:id', authMiddleware, designController.getById);
 
 export default router;

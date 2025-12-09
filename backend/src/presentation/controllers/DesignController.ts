@@ -20,7 +20,7 @@ const transformsSchema = z.object({
 const createDesignSchema = z.object({
   productId: z.number().int().positive(),
   color: z.string().min(1),
-  imageUrl: z.string().url(),
+  imageUrl: z.string().optional().default(''),
   transforms: transformsSchema,
 });
 

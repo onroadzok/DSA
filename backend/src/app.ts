@@ -14,8 +14,8 @@ const swaggerSpec = swaggerJSDoc(swaggerOptions);
 
 // Middlewares
 app.use(cors({ origin: config.cors.origin }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '50mb' })); // Aumentar límite para diseños con imágenes base64
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Serve static files (uploaded images)
 app.use('/uploads', express.static(config.upload.dir));

@@ -26,6 +26,7 @@ model User {
   // Relations
   designs        Design[]
   reviewsCreated Review[] @relation("ReviewerReviews")
+  orders         Order[]
 
   @@index([email])
   @@map("users")
@@ -71,7 +72,7 @@ model Design {
   userId     Int
   productId  Int
   color      String
-  imageUrl   String
+  imageUrl   String?
   transforms Json // { position: {x,y,z}, rotation: {x,y,z}, scale: {x,y,z} }
   status     DesignStatus @default(PENDING)
   createdAt  DateTime     @default(now())
@@ -81,6 +82,7 @@ model Design {
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   product Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
   reviews Review[]
+  orders  Order[]
 
   @@index([userId])
   @@index([productId])
@@ -120,4 +122,41 @@ model Review {
 enum ReviewStatus {
   APPROVED
   REJECTED
+}
+
+// ============================================
+// ORDER MODEL
+// ============================================
+
+model Order {
+  id             Int         @id @default(autoincrement())
+  userId         Int
+  designId       Int
+  status         OrderStatus @default(PENDING)
+  quantity       Int         @default(1)
+  totalPrice     Decimal     @db.Decimal(10, 2)
+  shippingAddress String?    @db.Text
+  trackingNumber String?
+  notes          String?     @db.Text
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  // Relations
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  design Design @relation(fields: [designId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([designId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  IN_PRODUCTION
+  SHIPPED
+  DELIVERED
+  CANCELLED
 }

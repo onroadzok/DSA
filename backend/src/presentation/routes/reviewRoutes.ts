@@ -184,7 +184,7 @@ router.post(
  *             schema:
  *               $ref: '#/components/schemas/TechnicalSheet'
  *       '400':
- *         description: Error de negocio (ej: el diseño no está aprobado).
+ *         description: "Error de negocio (ej: el diseño no está aprobado)."
  *       '401':
  *         description: No autorizado (token faltante o inválido).
  *       '403':

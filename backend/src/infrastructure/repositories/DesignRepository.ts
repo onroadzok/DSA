@@ -17,7 +17,7 @@ export class DesignRepository implements IDesignRepository {
         userId: data.userId,
         productId: data.productId,
         color: data.color,
-        imageUrl: data.imageUrl,
+        imageUrl: data.imageUrl || null,
         transforms: JSON.stringify(data.transforms),
         status: DesignStatus.PENDING,
       },
